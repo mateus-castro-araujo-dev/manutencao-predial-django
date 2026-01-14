@@ -1,0 +1,30 @@
+USUARIO
+
+id_usuario (PK)
+nome_usuario
+senha
+administrador
+
+
+MANUTENCAO
+
+id_manutencao (PK)
+local
+descricao
+status
+data
+id_usuario (FK)
+
+
+SESSAO
+
+id_sessao (PK)
+dados_sessao
+data_expiracao
+id_usuario (FK)
+
+
+RELACIONAMENTOS
+
+USUARIO 1:N MANUTENCAO
+USUARIO 1:N SESSAO

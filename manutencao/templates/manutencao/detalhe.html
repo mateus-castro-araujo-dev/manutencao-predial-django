@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Detalhes da Manutenção</title>
+    <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+</head>
+<body style="margin-top: 150px;">
+
+<div class="container">
+    <h1>Detalhes</h1>
+
+    <p><strong>Local:</strong> {{ manutencao.local }}</p>
+    <p><strong>Descrição:</strong> {{ manutencao.descricao }}</p>
+    <p><strong>Status:</strong> {{ manutencao.status }}</p>
+    <p><strong>Data:</strong> {{ manutencao.data }}</p>
+
+    <a href="/" class="link-botao link-principal">Voltar</a>
+    <a href="/excluir/{{ manutencao.id }}/" class="link-botao">Excluir</a>
+</div>
+
+</body>
+</html>

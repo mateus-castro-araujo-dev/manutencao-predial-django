@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lista de Manutenções</title>
+    <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Manutenções Prediais</h1>
+
+        <a href="/cadastrar/" class="link-botao link-principal">Cadastrar manutenção</a>
+        <a href="/logout/" class="link-botao">Sair</a>
+
+        <hr>
+
+        {% if manutencoes %}
+            <ul>
+                {% for m in manutencoes %}
+                    <li>
+                        <strong>{{ m.local }}</strong><br>
+                        Status: {{ m.status }}<br>
+                        Data: {{ m.data }}<br>
+                        <a href="/detalhe/{{ m.id }}/">Ver detalhes</a>
+                    </li>
+                    <hr>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Nenhuma manutenção cadastrada.</p>
+        {% endif %}
+    </div>
+
+</body>
+</html>

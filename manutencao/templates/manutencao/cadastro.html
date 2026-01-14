@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cadastrar Manutenção</title>
+    <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+</head>
+<body style="margin-left: 300px; margin-right: 300px;">
+    <h1>Nova Manutenção</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>Local:</label>
+        <input type="text" name="local"><br>
+
+        <label>Descrição:</label>
+        <textarea name="descricao" rows="3"></textarea><br>
+
+        <label>Status:</label>
+        <input type="text" name="status"><br>
+
+        <label>Data:</label>
+        <input type="date" name="data"><br>
+
+        <button type="submit">Salvar</button>
+    </form>
+
+    <br>
+    <a href="/" class="link-botao">Voltar</a>
+</body>
+</html>
